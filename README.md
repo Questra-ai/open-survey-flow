@@ -16,12 +16,8 @@ Working draft: the API may change before 1.0. The [changelog](CHANGELOG.md) says
 
 ## Install
 
-Neither this package nor OSL is on npm yet. Install both from their GitHub releases:
-
 ```sh
-npm install \
-  https://github.com/Questra-ai/open-survey-flow/releases/download/v0.1.0/questra-ai-osl-flow-0.1.0.tgz \
-  https://github.com/Questra-ai/open-survey-language/releases/download/v0.4.1/questra-ai-osl-0.4.1.tgz
+npm install @questra/osl-flow @questra/osl
 ```
 
 It needs React 18.2 or later.
@@ -30,10 +26,10 @@ It needs React 18.2 or later.
 
 ```tsx
 import { useEffect, useState } from 'react';
-import { createBrowserParser } from '@questra-ai/osl/browser-parser';
-import wasm from '@questra-ai/osl/browser-parser/parser.wasm.gz?url'; // Vite. Any URL that serves the file works.
-import { OslSurveyFlow } from '@questra-ai/osl-flow/react/osl';
-import '@questra-ai/osl-flow/styles.css';
+import { createBrowserParser } from '@questra/osl/browser-parser';
+import wasm from '@questra/osl/browser-parser/parser.wasm.gz?url'; // Vite. Any URL that serves the file works.
+import { OslSurveyFlow } from '@questra/osl-flow/react/osl';
+import '@questra/osl-flow/styles.css';
 
 type Parser = Awaited<ReturnType<typeof createBrowserParser>>;
 
@@ -52,12 +48,12 @@ export function Survey({ source, earlier }: { source: string; earlier?: string }
 
 The viewer fills its parent, so give the parent a height. While the OSL has a mistake, the last version without one stays up.
 
-**One line of bundler setup.** `@questra-ai/osl/core` can also run in Node, and bundlers follow its import of a Node parser that a browser never uses. Point that import at the stand-in this package ships. In Vite:
+**One line of bundler setup.** `@questra/osl/core` can also run in Node, and bundlers follow its import of a Node parser that a browser never uses. Point that import at the stand-in this package ships. In Vite:
 
 ```js
 // vite.config.js
 export default {
-  resolve: { alias: { '@cdktf/hcl2json': '@questra-ai/osl-flow/browser-parser-stub' } },
+  resolve: { alias: { '@cdktf/hcl2json': '@questra/osl-flow/browser-parser-stub' } },
 };
 ```
 
@@ -68,15 +64,15 @@ In webpack it is the same alias under `resolve.alias`.
 A graph is plain JSON. Drawn elsewhere, the page needs neither OSL nor the setup above.
 
 ```js
-import { parseHcl } from '@questra-ai/osl/core';
-import { flowFromOsl } from '@questra-ai/osl-flow';
+import { parseHcl } from '@questra/osl/core';
+import { flowFromOsl } from '@questra/osl-flow';
 
 const { graph, error } = await flowFromOsl(source, parseHcl);
 ```
 
 ```tsx
-import { SurveyFlow } from '@questra-ai/osl-flow/react';
-import '@questra-ai/osl-flow/styles.css';
+import { SurveyFlow } from '@questra/osl-flow/react';
+import '@questra/osl-flow/styles.css';
 
 <SurveyFlow graph={graph} earlier={earlierGraph} earlierLabel="revision 3" />;
 ```
@@ -109,7 +105,7 @@ Draw both graphs with one version of this package. Fingerprints in the graph can
 | `withoutCalculations(graph)`          | The graph without calculated values, which respondents never see         |
 | `linksOf(graph)`                      | Which steps a step uses and is used by                                   |
 
-[contracts.ts](src/contracts.ts) describes the graph, with Zod schemas under `@questra-ai/osl-flow/contracts`.
+[contracts.ts](src/contracts.ts) describes the graph, with Zod schemas under `@questra/osl-flow/contracts`.
 
 ## What it cannot show
 

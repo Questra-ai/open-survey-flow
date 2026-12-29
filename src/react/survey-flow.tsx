@@ -86,7 +86,7 @@ function Viewer({
     <>
       <div className="oslf-toolbar">
         <JumpTo graph={graph} onOpen={open} />
-        {toolbar}
+        {toolbar ? <div className="oslf-host">{toolbar}</div> : null}
         {changes ? (
           <ChangeList items={changes.items} since={earlierLabel} selectedId={selectedId} onOpen={open} />
         ) : null}

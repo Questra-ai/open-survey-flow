@@ -48,4 +48,4 @@ These are ordinary dependencies. Each comes from npm with its own license file.
 | `@fontsource-variable/jetbrains-mono` | OFL-1.1    |
 | `react`                               | MIT        |
 | `react-dom`                           | MIT        |
-| `@questra-ai/osl`                     | Apache-2.0 |
+| `@questra/osl`                        | Apache-2.0 |

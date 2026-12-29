@@ -7,7 +7,7 @@ import {
   visitDynamicFields,
   type Program,
   type Resource,
-} from '@questra-ai/osl/core';
+} from '@questra/osl/core';
 import type { FlowCondition, FlowElement, FlowOption, FlowRead, FlowReadUse, FlowSettings } from './contracts.js';
 import type { ChoicesOf } from './choices.js';
 import { digest } from './digest.js';

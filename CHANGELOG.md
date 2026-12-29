@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- On npm, as `@questra/osl-flow`: `npm install @questra/osl-flow @questra/osl`. It was named `@questra-ai/osl-flow`; rename it in your dependencies and imports.
+- Needs OSL 0.5.0, the first version named `@questra/osl`.
+- Your own controls in `toolbar` keep the look your app gives them.
+
 ## 0.1.0
 
 The first release.

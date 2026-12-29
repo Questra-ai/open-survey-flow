@@ -1,6 +1,6 @@
 /** Compiles a test's OSL in Node, and holds it to what an editor would: a test survey with a mistake proves nothing. */
-import { parseHcl, type Program } from '@questra-ai/osl/core';
-import { createLanguageService } from '@questra-ai/osl/language-service';
+import { parseHcl, type Program } from '@questra/osl/core';
+import { createLanguageService } from '@questra/osl/language-service';
 
 const service = createLanguageService(parseHcl);
 

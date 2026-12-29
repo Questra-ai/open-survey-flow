@@ -2,7 +2,7 @@
  * Conditions in words: `S4.value == 1` reads `S4 is “Yes”`. Answer labels come from the element's own choices. Whatever
  * has no plain wording here is left as the OSL writes it, so a condition is never said to be something it is not.
  */
-import { Expressions, type Program } from '@questra-ai/osl/core';
+import { Expressions, type Program } from '@questra/osl/core';
 import type { ChoicesOf } from './choices.js';
 import { elementsOf } from './program.js';
 import { visibleText } from './text.js';

@@ -1,6 +1,6 @@
 # Working in OSL Flow
 
-- `src/` is the published package. `src/contracts.ts`, `src/changes.ts`, `src/view.ts` and `src/react/index.ts` must not import `@questra-ai/osl`: a page that only shows a graph installs without it. Nothing in `src/` may import Node modules.
+- `src/` is the published package. `src/contracts.ts`, `src/changes.ts`, `src/view.ts` and `src/react/index.ts` must not import `@questra/osl`: a page that only shows a graph installs without it. Nothing in `src/` may import Node modules.
 - `src/graph.ts` follows the OSL specification. The graph must never say something the survey does not do. What cannot be worked out is marked, not guessed.
 - The viewer has no component library. Its class names start with `oslf-` and its colors are in `src/styles.css`, in light and dark.
 - `playground/` runs the package from source. `npm run test:package` is what proves the published package works.

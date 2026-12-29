@@ -9,7 +9,7 @@
  *   quota lead to an ending;
  * - a loop's last step goes back to its start, and a randomized group is marked rather than drawn in every order.
  */
-import { Expressions, resolveEnding, type Program, type Resource } from '@questra-ai/osl/core';
+import { Expressions, resolveEnding, type Program, type Resource } from '@questra/osl/core';
 import { choicesOf, type ChoicesOf } from './choices.js';
 import type { FlowDisposition, FlowEdge, FlowElement, FlowGraph, FlowNode, FlowRead, FlowRegion } from './contracts.js';
 import { digestOf, readerFor, settingsOf, written } from './elements.js';

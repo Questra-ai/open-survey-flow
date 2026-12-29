@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { FolderOpen, Moon, Sun } from 'lucide-react';
-import type { FlowNode } from '@questra-ai/osl-flow';
-import { OslSurveyFlow } from '@questra-ai/osl-flow/react/osl';
+import type { FlowNode } from '@questra/osl-flow';
+import { OslSurveyFlow } from '@questra/osl-flow/react/osl';
 import type { EditorHandle } from './editor';
 import { EXAMPLES } from './examples';
 import type { OslParser } from './osl';

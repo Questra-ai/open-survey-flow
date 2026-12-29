@@ -1,6 +1,6 @@
 /** The viewer for OSL text, compiled where it is shown. */
 import { useEffect, useRef, useState } from 'react';
-import type { HclParser } from '@questra-ai/osl/core';
+import type { HclParser } from '@questra/osl/core';
 import { flowFromOsl } from '../compile.js';
 import type { FlowGraph } from '../contracts.js';
 import type { SurveyFlowOptions } from '../graph.js';
@@ -56,7 +56,7 @@ export type OslSurveyFlowProps = Omit<SurveyFlowProps, 'graph' | 'earlier'> & {
   source: string;
   /** An earlier version to compare it with, as OSL. */
   earlierSource?: string | undefined;
-  /** Reads the HCL that OSL is written in. `createBrowserParser` from `@questra-ai/osl/browser-parser` makes one; until it has, leave this out. */
+  /** Reads the HCL that OSL is written in. `createBrowserParser` from `@questra/osl/browser-parser` makes one; until it has, leave this out. */
   parser: HclParser | undefined;
   options?: SurveyFlowOptions;
 };

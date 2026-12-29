@@ -7,7 +7,7 @@ import {
   type ChoiceEntry,
   type ChoiceSourceRegistry,
   type Program,
-} from '@questra-ai/osl/core';
+} from '@questra/osl/core';
 import { elementsOf } from './program.js';
 
 /** One option, taken out of any group it is in. */

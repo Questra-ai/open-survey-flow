@@ -52,24 +52,28 @@
 .oslf *::before {
   box-sizing: border-box;
 }
-.oslf :where(p, ul, dl, dd, h3, h4, pre) {
+/* Controls a host puts in the toolbar keep the host's own look. */
+.oslf-host {
+  display: contents;
+}
+.oslf :where(p, ul, dl, dd, h3, h4, pre):not(.oslf-host *) {
   margin: 0;
   padding: 0;
   font: inherit;
 }
-.oslf :where(ul) {
+.oslf :where(ul):not(.oslf-host *) {
   list-style: none;
 }
-.oslf :where(button, input) {
+.oslf :where(button, input):not(.oslf-host *) {
   font: inherit;
   color: inherit;
   letter-spacing: inherit;
 }
-.oslf :focus-visible {
+.oslf :focus-visible:not(.oslf-host *) {
   outline: 2px solid var(--oslf-focus);
   outline-offset: 1px;
 }
-.oslf svg.lucide {
+.oslf svg.lucide:not(.oslf-host *) {
   width: 14px;
   height: 14px;
   flex: none;
