@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+Styling fixes, all in production builds from Vite or another bundler that uses Lightning CSS:
+
+- Steps follow the page's light or dark theme, not the device's.
+- Colours no longer disappear when the page has no `color-scheme` in its stylesheets.
+- The page's own reset, such as Tailwind's, no longer takes the margin off the map.
+
 ## 0.2.0
 
 - On npm, as `@questra/osl-flow`: `npm install @questra/osl-flow @questra/osl`. It was named `@questra-ai/osl-flow`; rename it in your dependencies and imports.

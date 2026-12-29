@@ -3,6 +3,16 @@
  *
  * To restyle it, set any `--oslf-*` property on `.oslf`. Light and dark come from `color-scheme`.
  */
+
+/*
+ * Vite and other bundlers that use Lightning CSS turn `light-dark()` into these two properties for older browsers, and
+ * set them only where a stylesheet declares `color-scheme`. On a page without one, or that sets it from a script, every
+ * colour here would be lost. This is light, as `light-dark()` itself is there; any declared `color-scheme` wins.
+ */
+:where(:root) {
+  --lightningcss-light: initial;
+  --lightningcss-dark: ;
+}
 :where(.oslf) {
   --oslf-surface: light-dark(#ffffff, #0f191d);
   --oslf-raised: light-dark(#ffffff, #142127);
@@ -447,7 +457,6 @@
   height: 100%;
 }
 .oslf .react-flow {
-  color-scheme: inherit;
   --xy-background-color: var(--oslf-surface);
   --xy-background-pattern-dots-color: color-mix(in oklab, var(--oslf-muted) 35%, transparent);
   --xy-minimap-background-color: var(--oslf-surface);
