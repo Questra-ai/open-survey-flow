@@ -123,7 +123,6 @@ main {
 }
 .bar select,
 .bar button,
-.compare,
 .failure button {
   height: 30px;
   padding: 0 10px;
@@ -140,12 +139,8 @@ main {
   gap: 6px;
 }
 .bar :is(select, button):hover,
-.compare:hover,
 .failure button:hover {
   background: var(--hover);
-}
-.compare {
-  width: 112px;
 }
 .editor {
   flex: 1;

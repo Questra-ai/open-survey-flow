@@ -13,8 +13,6 @@ const Editor = lazy(() => import('./editor').then((module) => ({ default: module
 const loadOsl = async () => (await import('./osl')).loadOsl();
 
 type Theme = 'light' | 'dark';
-/** The version the graph is compared with, and what to call it. */
-type Earlier = { source: string; label: string };
 
 const TEXT_KEY = 'osl-playground:survey';
 const THEME_KEY = 'osl-playground:theme';
@@ -38,14 +36,12 @@ const FIRST = EXAMPLES[0]!;
 export function App() {
   const [saved] = useState(() => recall(TEXT_KEY));
   const [source, setSource] = useState(saved ?? FIRST.source);
-  const [earlier, setEarlier] = useState<Earlier>();
   const [theme, setTheme] = useState<Theme>(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   const [parser, setParser] = useState<OslParser>();
   const [failure, setFailure] = useState<string>();
   const [share, setShare] = useState(42);
   const editor = useRef<EditorHandle>(null);
   const surveyFile = useRef<HTMLInputElement>(null);
-  const earlierFile = useRef<HTMLInputElement>(null);
 
   const load = useCallback(() => {
     setFailure(undefined);
@@ -63,14 +59,11 @@ export function App() {
     setSource(text);
     remember(TEXT_KEY, text);
   }, []);
-  const open = (text: string, compared?: Earlier) => {
-    editor.current?.replace(text);
-    setEarlier(compared);
-  };
-  const picked = (use: (text: string, name: string) => void) => async (event: ChangeEvent<HTMLInputElement>) => {
+  const open = (text: string) => editor.current?.replace(text);
+  const pick = async (event: ChangeEvent<HTMLInputElement>) => {
     const input = event.target;
     const file = input.files?.[0];
-    if (file) use(await file.text(), file.name);
+    if (file) open(await file.text());
     input.value = '';
   };
   const drop = async (event: DragEvent) => {
@@ -82,7 +75,7 @@ export function App() {
   };
   const select = useCallback((step: FlowNode | null) => {
     // A condition has no name of its own. Its id starts with the element it is written on.
-    const name = step?.names[0] ?? step?.id.replace(/^was:/, '').split(':')[0];
+    const name = step?.names[0] ?? step?.id.split(':')[0];
     if (name) editor.current?.reveal(name);
   }, []);
   const resize = (at: number) => setShare(Math.min(75, Math.max(20, at)));
@@ -123,11 +116,7 @@ export function App() {
               value=""
               onChange={(event) => {
                 const example = EXAMPLES.find(({ name }) => name === event.target.value);
-                if (example)
-                  open(
-                    example.source,
-                    example.earlier === undefined ? undefined : { source: example.earlier, label: 'the first version' },
-                  );
+                if (example) open(example.source);
               }}
             >
               <option value="" disabled>
@@ -141,13 +130,7 @@ export function App() {
               <FolderOpen aria-hidden size={15} />
               Open a file
             </button>
-            <input
-              ref={surveyFile}
-              type="file"
-              accept=".osl,.hcl,.txt"
-              hidden
-              onChange={picked((text) => open(text))}
-            />
+            <input ref={surveyFile} type="file" accept=".osl,.hcl,.txt" hidden onChange={(event) => void pick(event)} />
           </div>
           <Suspense
             fallback={
@@ -190,42 +173,8 @@ export function App() {
               </button>
             </div>
           ) : (
-            <OslSurveyFlow
-              source={source}
-              parser={parser}
-              earlierSource={earlier?.source}
-              earlierLabel={earlier?.label}
-              onSelect={select}
-              toolbar={
-                <select
-                  className="compare"
-                  aria-label="Compare with an earlier version"
-                  value={earlier ? 'on' : 'off'}
-                  onChange={(event) => {
-                    if (event.target.value === 'off') setEarlier(undefined);
-                    if (event.target.value === 'now')
-                      setEarlier({
-                        source,
-                        label: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
-                      });
-                    if (event.target.value === 'file') earlierFile.current?.click();
-                  }}
-                >
-                  <option value={earlier ? 'on' : 'off'}>{earlier ? 'Comparing' : 'Compare'}</option>
-                  <option value="now">Show changes I make from now on</option>
-                  <option value="file">Compare with a file…</option>
-                  {earlier ? <option value="off">Stop comparing</option> : null}
-                </select>
-              }
-            />
+            <OslSurveyFlow source={source} parser={parser} onSelect={select} />
           )}
-          <input
-            ref={earlierFile}
-            type="file"
-            accept=".osl,.hcl,.txt"
-            hidden
-            onChange={picked((text, name) => setEarlier({ source: text, label: name }))}
-          />
         </section>
       </main>
     </div>
