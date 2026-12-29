@@ -1,0 +1,120 @@
+# A made-up survey about coffee, with most of what a survey can do.
+metadata {
+  name   = "Coffee habits"
+  locale = "en-US"
+}
+
+outcome "underAge" {
+  disposition = "screenOut"
+  label       = "Under 18"
+  message     = "Thank you for your interest. This survey is for adults."
+}
+
+number "age" {
+  prompt = "How old are you?"
+  min    = 1
+  max    = 110
+}
+
+terminate "tooYoung" {
+  when    = age.value < 18
+  outcome = underAge
+}
+
+radio "often" {
+  prompt  = "How often do you drink coffee?"
+  choices = [
+    { value = 1, label = "Every day" },
+    { value = 2, label = "A few times a week" },
+    { value = 3, label = "Less often" },
+    { value = 4, label = "Never", terminate = true }
+  ]
+}
+
+quota "drinkers" {
+  outcome = overQuota
+  cell "daily" {
+    when  = often.value == 1
+    limit = 200
+  }
+  cell "occasional" {
+    when  = often.value != 1
+    limit = 100
+  }
+}
+
+checkbox "places" {
+  prompt  = "Where do you drink coffee?"
+  order   = "shuffle"
+  choices = [
+    { value = 1, label = "At home" },
+    { value = 2, label = "At work" },
+    { value = 3, label = "In a café" },
+    { value = 9, label = "Somewhere else", locked = true }
+  ]
+}
+
+skip "noCafe" {
+  when = !contains(places.value, 3)
+  to   = home
+}
+
+page "cafe" {
+  radio "cafeOrder" {
+    prompt  = "What do you usually order in a café?"
+    choices = [
+      { value = 1, label = "Espresso" },
+      { value = 2, label = "Milk coffee" },
+      { value = 3, label = "Filter coffee" }
+    ]
+  }
+  number "cafeSpend" {
+    prompt = "How much do you usually pay for it?"
+    prefix = "$"
+  }
+}
+
+radio "home" {
+  prompt  = "How do you make coffee at home?"
+  when    = contains(places.value, 1)
+  choices = [
+    { value = 1, label = "Machine" },
+    { value = 2, label = "Filter" },
+    { value = 3, label = "Instant" }
+  ]
+}
+
+forEach "place" {
+  over = places.selected
+
+  radio "liking" {
+    prompt  = "How much do you like the coffee you drink here: ${place.item.label}?"
+    choices = [
+      { value = 1, label = "A lot" },
+      { value = 2, label = "Somewhat" },
+      { value = 3, label = "Not much" }
+    ]
+  }
+}
+
+var "heavyDrinker" {
+  expression = often.value == 1 && length(places.value) >= 2
+}
+
+group "opinions" {
+  randomize = true
+
+  radio "price" {
+    prompt  = "Has the price of coffee changed how much you drink?"
+    choices = [{ value = 1, label = "Yes" }, { value = 2, label = "No" }]
+  }
+  radio "fairTrade" {
+    prompt  = "Do you look for a fair trade label?"
+    choices = [{ value = 1, label = "Yes" }, { value = 2, label = "No" }]
+  }
+}
+
+text "why" {
+  prompt = "What would make you drink less coffee?"
+  when   = heavyDrinker.value
+}

@@ -1,0 +1,888 @@
+/*
+ * The viewer's styles. `npm run build` puts React Flow's base styles in front of them.
+ *
+ * To restyle it, set any `--oslf-*` property on `.oslf`. Light and dark come from `color-scheme`.
+ */
+:where(.oslf) {
+  --oslf-surface: light-dark(#ffffff, #0f191d);
+  --oslf-raised: light-dark(#ffffff, #142127);
+  --oslf-sunken: light-dark(#f5f6f6, #1a2a31);
+  --oslf-text: light-dark(#17303a, #e3eaec);
+  --oslf-muted: light-dark(#53666e, #93a5ac);
+  --oslf-border: light-dark(#dde3e5, #2a3d45);
+  --oslf-focus: light-dark(#0e7490, #22d3ee);
+  --oslf-danger: light-dark(#b91c1c, #fca5a5);
+  --oslf-font: inherit;
+  --oslf-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.oslf {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--oslf-surface);
+  color: var(--oslf-text);
+  font-family: var(--oslf-font);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+.dark .oslf,
+[data-theme='dark'] .oslf {
+  color-scheme: dark;
+}
+.light .oslf,
+[data-theme='light'] .oslf {
+  color-scheme: light;
+}
+.oslf[data-oslf-theme='light'] {
+  color-scheme: light;
+}
+.oslf[data-oslf-theme='dark'] {
+  color-scheme: dark;
+}
+.oslf[data-oslf-theme='system'] {
+  color-scheme: light dark;
+}
+.oslf *,
+.oslf *::before {
+  box-sizing: border-box;
+}
+.oslf :where(p, ul, dl, dd, h3, h4, pre) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+.oslf :where(ul) {
+  list-style: none;
+}
+.oslf :where(button, input) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.oslf :focus-visible {
+  outline: 2px solid var(--oslf-focus);
+  outline-offset: 1px;
+}
+.oslf svg.lucide {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* What each kind of step looks like. */
+.oslf-look-start {
+  --look-fill: light-dark(#ecfdf5, #022c22);
+  --look-line: light-dark(#10b981, #059669);
+  --look-ink: light-dark(#047857, #6ee7b7);
+}
+.oslf-look-question,
+.oslf-look-autoAnswer {
+  --look-fill: light-dark(#f5f3ff, #2e1065);
+  --look-line: light-dark(#a78bfa, #7c3aed);
+  --look-ink: light-dark(#6d28d9, #c4b5fd);
+}
+.oslf-look-message {
+  --look-fill: light-dark(#f8fafc, #0f172a);
+  --look-line: light-dark(#cbd5e1, #475569);
+  --look-ink: light-dark(#475569, #cbd5e1);
+}
+.oslf-look-branch {
+  --look-fill: light-dark(#f0fdfa, #042f2e);
+  --look-line: light-dark(#14b8a6, #0d9488);
+  --look-ink: light-dark(#0f766e, #5eead4);
+}
+.oslf-look-skip {
+  --look-fill: light-dark(#f0f9ff, #082f49);
+  --look-line: light-dark(#0ea5e9, #0284c7);
+  --look-ink: light-dark(#0369a1, #7dd3fc);
+}
+.oslf-look-terminate {
+  --look-fill: light-dark(#fef2f2, #450a0a);
+  --look-line: light-dark(#ef4444, #dc2626);
+  --look-ink: light-dark(#b91c1c, #fca5a5);
+}
+.oslf-look-quota {
+  --look-fill: light-dark(#fff7ed, #431407);
+  --look-line: light-dark(#f97316, #ea580c);
+  --look-ink: light-dark(#c2410c, #fdba74);
+}
+.oslf-look-mark {
+  --look-fill: light-dark(#fffbeb, #451a03);
+  --look-line: light-dark(#f59e0b, #d97706);
+  --look-ink: light-dark(#b45309, #fcd34d);
+}
+.oslf-look-calculation {
+  --look-fill: light-dark(#ffffff, #020617);
+  --look-line: light-dark(#94a3b8, #64748b);
+  --look-ink: light-dark(#475569, #cbd5e1);
+}
+.oslf-look-assignment {
+  --look-fill: light-dark(#f7fee7, #1a2e05);
+  --look-line: light-dark(#84cc16, #65a30d);
+  --look-ink: light-dark(#3f6212, #bef264);
+}
+.oslf-look-loop {
+  --look-fill: light-dark(#eef2ff, #1e1b4b);
+  --look-line: #6366f1;
+  --look-ink: light-dark(#4338ca, #a5b4fc);
+}
+.oslf-look-complete {
+  --look-fill: light-dark(#d1fae5, #064e3b);
+  --look-line: light-dark(#059669, #10b981);
+  --look-ink: light-dark(#065f46, #a7f3d0);
+}
+.oslf-look-screenOut {
+  --look-fill: light-dark(#fee2e2, #7f1d1d);
+  --look-line: #ef4444;
+  --look-ink: light-dark(#991b1b, #fecaca);
+}
+.oslf-look-overQuota {
+  --look-fill: light-dark(#ffedd5, #7c2d12);
+  --look-line: #f97316;
+  --look-ink: light-dark(#9a3412, #fed7aa);
+}
+
+/* How a step that differs from the earlier version is marked. */
+.oslf-is-added {
+  --status: #047857;
+  --status-ink: #ffffff;
+  --status-band: rgb(16 185 129 / 40%);
+}
+.oslf-is-changed {
+  --status: #fcd34d;
+  --status-ink: #451a03;
+  --status-band: rgb(251 191 36 / 55%);
+}
+.oslf-is-moved {
+  --status: #0369a1;
+  --status-ink: #ffffff;
+  --status-band: rgb(14 165 233 / 40%);
+}
+.oslf-is-removed {
+  --status: #475569;
+  --status-ink: #ffffff;
+  --status-band: transparent;
+}
+
+/* Shared pieces */
+.oslf-muted {
+  color: var(--oslf-muted);
+}
+.oslf-danger {
+  color: var(--oslf-danger);
+  font-weight: 600;
+}
+.oslf-ink {
+  color: var(--look-ink, inherit);
+}
+.oslf-strong {
+  font-weight: 600;
+}
+.oslf-name {
+  font-family: var(--oslf-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.oslf-truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oslf-block {
+  display: block;
+}
+.oslf-grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.oslf-row {
+  display: flex;
+  align-items: center;
+}
+.oslf-back {
+  opacity: 0.4;
+}
+.oslf-between {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.oslf-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.oslf-badge {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--status);
+  color: var(--status-ink);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+.oslf-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status);
+}
+.oslf-dot-uses {
+  margin-right: 6px;
+  background: #d946ef;
+}
+.oslf-dot-used-by {
+  margin-right: 6px;
+  background: #3b82f6;
+}
+
+/* Toolbar */
+.oslf-toolbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--oslf-border);
+}
+.oslf-view {
+  margin-left: auto;
+}
+.oslf-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.oslf-button:hover {
+  background: var(--oslf-sunken);
+}
+.oslf-button-outline {
+  border-color: var(--oslf-border);
+}
+.oslf-button-icon {
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  padding: 0;
+}
+.oslf-jump {
+  min-width: 176px;
+  color: var(--oslf-muted);
+  font-weight: 500;
+}
+.oslf-warning {
+  color: light-dark(#b45309, #fcd34d);
+  font-weight: 600;
+}
+.oslf-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.oslf-toggle input {
+  appearance: none;
+  position: relative;
+  width: 28px;
+  height: 16px;
+  margin: 0;
+  border-radius: 99px;
+  background: light-dark(#b6c2c7, #40565f);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.oslf-toggle input::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: translate 0.15s;
+}
+.oslf-toggle input:checked {
+  background: #0f766e;
+}
+.oslf-toggle input:checked::before {
+  translate: 12px 0;
+}
+
+/* What the toolbar opens */
+.oslf-popover-root {
+  position: relative;
+}
+.oslf-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  width: min(384px, calc(100cqw - 16px));
+  border: 1px solid var(--oslf-border);
+  border-radius: 8px;
+  background: var(--oslf-raised);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+.oslf-search {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--oslf-border);
+  border-radius: 8px 8px 0 0;
+  background: none;
+  font-size: 13px;
+}
+.oslf-search:focus-visible {
+  outline: none;
+  border-bottom-color: var(--oslf-focus);
+}
+.oslf-list {
+  max-height: min(384px, 60vh);
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.oslf-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.oslf-place .oslf-name {
+  flex: none;
+}
+.oslf-place[aria-selected='true'] {
+  background: var(--oslf-sunken);
+}
+.oslf-none {
+  padding: 12px;
+  text-align: center;
+}
+.oslf-change {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.oslf-change:hover {
+  background: var(--oslf-sunken);
+}
+.oslf-change .oslf-badge {
+  width: 62px;
+}
+.oslf-notes {
+  padding: 12px;
+}
+.oslf-notes ul {
+  display: grid;
+  gap: 6px;
+  max-height: 288px;
+  margin-top: 8px;
+  padding-left: 16px;
+  overflow-y: auto;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+.oslf-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Graph */
+.oslf-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.oslf-canvas {
+  width: 100%;
+  height: 100%;
+}
+.oslf .react-flow {
+  color-scheme: inherit;
+  --xy-background-color: var(--oslf-surface);
+  --xy-background-pattern-dots-color: color-mix(in oklab, var(--oslf-muted) 35%, transparent);
+  --xy-minimap-background-color: var(--oslf-surface);
+  --xy-minimap-mask-background-color: color-mix(in oklab, var(--oslf-muted) 14%, transparent);
+  --xy-attribution-background-color: transparent;
+}
+.oslf .react-flow__attribution a {
+  color: var(--oslf-muted);
+}
+.oslf .oslf-handle {
+  opacity: 0;
+}
+.oslf .oslf-minimap {
+  display: none;
+  overflow: hidden;
+  border: 1px solid var(--oslf-border);
+  border-radius: 6px;
+}
+@container (min-width: 760px) {
+  .oslf .oslf-minimap {
+    display: block;
+  }
+}
+
+.oslf-step {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--oslf-text);
+  text-align: left;
+  pointer-events: auto;
+}
+.oslf-step:enabled {
+  cursor: pointer;
+}
+.oslf-step > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.oslf-fades {
+  transition: opacity 0.15s;
+}
+.oslf-step-faded .oslf-fades {
+  opacity: 0.3;
+}
+.oslf-step-faded:hover .oslf-fades,
+.oslf-step-faded:focus-visible .oslf-fades {
+  opacity: 1;
+}
+.oslf-band {
+  fill: none;
+  stroke: var(--status-band);
+}
+.oslf-backing {
+  fill: var(--oslf-surface);
+}
+.oslf-shape {
+  fill: var(--look-fill);
+  stroke: var(--look-line);
+  stroke-width: 1.25;
+}
+.oslf-step-selected,
+.oslf-step-uses,
+.oslf-step-usedBy {
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 14%));
+}
+.oslf-step-selected .oslf-shape {
+  stroke: var(--oslf-text);
+  stroke-width: 2.75;
+}
+.oslf-step-uses .oslf-shape {
+  stroke: light-dark(#d946ef, #e879f9);
+  stroke-width: 2.75;
+}
+.oslf-step-usedBy .oslf-shape {
+  stroke: light-dark(#3b82f6, #60a5fa);
+  stroke-width: 2.75;
+}
+.oslf-step-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+}
+.oslf-centered {
+  align-items: center;
+  padding: 0 24px;
+  text-align: center;
+}
+.oslf-step-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.oslf-step-type {
+  flex: none;
+  margin-left: auto;
+  color: var(--oslf-muted);
+  font-size: 10px;
+}
+.oslf-step-title {
+  max-width: 100%;
+  margin-top: 2px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.oslf-lines-2,
+.oslf-lines-3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.oslf-lines-3 {
+  margin-top: 0;
+  -webkit-line-clamp: 3;
+}
+.oslf-step-message {
+  width: 100%;
+  overflow: hidden;
+  color: var(--oslf-muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oslf-step-code {
+  max-width: 100%;
+  margin-top: 2px;
+  color: var(--oslf-muted);
+  font-family: var(--oslf-font-mono);
+  font-size: 10px;
+}
+.oslf-screen-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.oslf-screen-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  min-width: 0;
+}
+.oslf-screen-row .oslf-name {
+  flex: none;
+  max-width: 112px;
+}
+.oslf-screen-row svg.lucide {
+  width: 12px;
+  height: 12px;
+}
+.oslf-screen-more {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  font-size: 11px;
+}
+.oslf-shuffled {
+  color: light-dark(#db2777, #f472b6);
+}
+.oslf-step-badge {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+}
+.oslf-unreachable {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: light-dark(#fef2f2, #450a0a);
+  color: var(--oslf-danger);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.oslf-region {
+  padding: 6px 12px;
+  border: 1px dashed;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.oslf-region > span {
+  width: calc(50% - 16px);
+}
+.oslf-region-loop {
+  border-color: light-dark(#a5b4fc, #4338ca);
+  background: rgb(99 102 241 / 5%);
+  color: light-dark(#4338ca, #a5b4fc);
+}
+.oslf-region-random {
+  border-color: light-dark(#f9a8d4, #be185d);
+  background: rgb(236 72 153 / 5%);
+  color: light-dark(#be185d, #f9a8d4);
+}
+
+.oslf-line {
+  fill: none;
+  stroke: light-dark(#94a3b8, #64748b);
+}
+.oslf-line-yes {
+  stroke: #14b8a6;
+}
+.oslf-line-exit {
+  stroke: #f87171;
+}
+.oslf-line-repeat {
+  stroke: #818cf8;
+}
+.oslf-line-uses {
+  stroke: light-dark(#d946ef, #e879f9);
+}
+.oslf-line-used-by {
+  stroke: light-dark(#3b82f6, #60a5fa);
+}
+.oslf-line-faded {
+  opacity: 0.3;
+}
+.oslf-line-label {
+  position: absolute;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--oslf-surface);
+  color: var(--oslf-muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.oslf-line-label-faded {
+  color: color-mix(in oklab, var(--oslf-muted) 40%, transparent);
+}
+
+/* Details of one step */
+.oslf-details {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  max-width: 328px;
+  max-height: 55%;
+  margin-left: auto;
+  overflow: hidden;
+  border: 1px solid var(--oslf-border);
+  border-radius: 10px;
+  background: var(--oslf-raised);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+}
+@container (min-width: 680px) {
+  .oslf-details {
+    top: 12px;
+    bottom: auto;
+    max-height: calc(100% - 24px);
+  }
+}
+.oslf-details-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 8px 10px 16px;
+  border-bottom: 1px solid var(--oslf-border);
+}
+.oslf-details-head > svg.lucide {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+.oslf-details-head .oslf-name {
+  font-size: 14px;
+}
+.oslf-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 12px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.oslf-details-body :where(.oslf-muted, .oslf-danger, .oslf-between) {
+  font-size: 12px;
+}
+.oslf-element {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.oslf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.oslf-field > h4,
+.oslf-fold > summary {
+  color: var(--oslf-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.oslf-table {
+  border: 1px solid var(--oslf-border);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.oslf-table > li {
+  padding: 6px 10px;
+}
+.oslf-table > li + li {
+  border-top: 1px solid var(--oslf-border);
+}
+.oslf-option {
+  display: flex;
+  gap: 8px;
+}
+.oslf-option > .oslf-muted,
+.oslf-option > .oslf-danger {
+  flex: none;
+}
+.oslf-code {
+  flex: none;
+  width: 28px;
+  color: var(--oslf-muted);
+  font-family: var(--oslf-font-mono);
+}
+.oslf-option-when {
+  display: block;
+  padding-left: 36px;
+  color: var(--oslf-muted);
+}
+.oslf-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  border-radius: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.oslf-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.oslf-fold > summary svg.lucide {
+  width: 12px;
+  height: 12px;
+  transition: rotate 0.15s;
+}
+.oslf-fold[open] > summary svg.lucide {
+  rotate: 90deg;
+}
+.oslf-fold > div {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.oslf-bullets {
+  padding-left: 16px;
+  list-style: disc;
+}
+.oslf-pre {
+  max-height: 192px;
+  padding: 8px 10px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--oslf-sunken);
+  font-family: var(--oslf-font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.oslf-links {
+  display: grid;
+  gap: 4px;
+}
+.oslf-links button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--oslf-border);
+  border-radius: 6px;
+  background: none;
+  font-size: 12px;
+  text-align: left;
+}
+.oslf-links button:enabled {
+  cursor: pointer;
+}
+.oslf-links button:enabled:hover {
+  background: var(--oslf-sunken);
+}
+.oslf-differences {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--oslf-border);
+  border-radius: 6px;
+  background: var(--oslf-sunken);
+  font-size: 12px;
+}
+.oslf-differences > h4 {
+  font-weight: 600;
+}
+.oslf-differences > dl {
+  display: grid;
+  gap: 8px;
+}
+.oslf-differences dt {
+  color: var(--oslf-muted);
+}
+.oslf-before {
+  color: var(--oslf-muted);
+  text-decoration: line-through rgb(239 68 68 / 70%);
+}
+.oslf-after {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oslf *,
+  .oslf *::before {
+    transition: none !important;
+  }
+}

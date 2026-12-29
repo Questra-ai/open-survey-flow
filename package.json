@@ -1,0 +1,107 @@
+{
+  "name": "@questra-ai/osl-flow",
+  "version": "0.1.0",
+  "description": "Draws an Open Survey Language (OSL) survey as an interactive flow graph in React, and shows what changed between two versions.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./contracts": {
+      "types": "./dist/contracts.d.ts",
+      "default": "./dist/contracts.js"
+    },
+    "./changes": {
+      "types": "./dist/changes.d.ts",
+      "default": "./dist/changes.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./react/osl": {
+      "types": "./dist/react/osl.d.ts",
+      "default": "./dist/react/osl.js"
+    },
+    "./browser-parser-stub": {
+      "types": "./dist/browser-parser-stub.d.ts",
+      "default": "./dist/browser-parser-stub.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "workspaces": [
+    "playground"
+  ],
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit && tsc --noEmit -p playground",
+    "dev": "npm run dev -w playground",
+    "format": "prettier --write .",
+    "lint": "prettier --check .",
+    "playground:build": "npm run build -w playground",
+    "test": "vitest run",
+    "test:package": "node scripts/test-package.mjs"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
+    "@xyflow/react": "^13.1.0",
+    "lucide-react": "^1.96.0",
+    "zod": "^4.4.3"
+  },
+  "peerDependencies": {
+    "@questra-ai/osl": ">=0.4.1 <0.6.0",
+    "react": ">=18.2.0",
+    "react-dom": ">=18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@questra-ai/osl": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@questra-ai/osl": "https://github.com/Questra-ai/open-survey-language/releases/download/v0.4.1/questra-ai-osl-0.4.1.tgz",
+    "@types/node": "^22.18.6",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "prettier": "3.9.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Questra-ai/open-survey-flow.git"
+  },
+  "homepage": "https://github.com/Questra-ai/open-survey-flow#readme",
+  "bugs": {
+    "url": "https://github.com/Questra-ai/open-survey-flow/issues"
+  },
+  "keywords": [
+    "osl",
+    "open-survey-language",
+    "survey",
+    "questionnaire",
+    "flowchart",
+    "react"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

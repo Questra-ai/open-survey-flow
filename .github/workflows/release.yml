@@ -1,0 +1,119 @@
+# A release is cut by pushing a tag vMAJOR.MINOR.PATCH on a commit of main whose package.json and CHANGELOG.md already
+# say that version (docs/releasing.md). This workflow verifies the commit in full, builds the package tarball and
+# publishes it on a GitHub release with its checksum. It publishes to npm only when the repository variable
+# NPM_PUBLISH is "true".
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  check:
+    name: Check the tag
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The tag is on main
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME is not on main. Tag a commit that has been merged."
+            exit 1
+          fi
+      - name: The tag agrees with the manifest and the changelog
+        id: check
+        run: |
+          version=$(node scripts/release.mjs check "$GITHUB_REF_NAME")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: The release does not exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "::error::Release $GITHUB_REF_NAME already exists. A release is never replaced: cut a new version."
+            exit 1
+          fi
+
+  verify:
+    needs: check
+    uses: ./.github/workflows/verify.yml
+
+  build:
+    name: Build the package
+    needs: [check, verify]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: mkdir out && npm pack --ignore-scripts --pack-destination out
+      - name: Checksums
+        working-directory: out
+        run: sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ needs.check.outputs.version }}
+          path: out/
+          if-no-files-found: error
+
+  publish:
+    name: Publish the GitHub release
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-${{ needs.check.outputs.version }}
+          path: out
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          {
+            node scripts/release.mjs notes "$VERSION" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME"
+            echo
+            echo "---"
+            echo
+            echo "Built from \`$GITHUB_SHA\`. Verify a download with \`sha256sum -c SHA256SUMS\`."
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" out/* \
+            --verify-tag \
+            --title "OSL Flow $VERSION" \
+            --notes-file notes.md
+
+  npm:
+    name: Publish to npm
+    needs: [check, publish]
+    if: vars.NPM_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # npm trusts this workflow by its identity, so there is no token to keep (docs/releasing.md).
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-${{ needs.check.outputs.version }}
+          path: out
+      - run: npm install -g npm@11
+      - run: npm publish "$(ls ./out/*.tgz)" --access public
