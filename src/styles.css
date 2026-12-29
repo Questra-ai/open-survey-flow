@@ -56,24 +56,24 @@
 .oslf-host {
   display: contents;
 }
-.oslf :where(p, ul, dl, dd, h3, h4, pre):not(.oslf-host *) {
+.oslf :where(p, ul, dl, dd, h3, h4, pre):where(:not(.oslf-host *)) {
   margin: 0;
   padding: 0;
   font: inherit;
 }
-.oslf :where(ul):not(.oslf-host *) {
+.oslf :where(ul):where(:not(.oslf-host *)) {
   list-style: none;
 }
-.oslf :where(button, input):not(.oslf-host *) {
+.oslf :where(button, input):where(:not(.oslf-host *)) {
   font: inherit;
   color: inherit;
   letter-spacing: inherit;
 }
-.oslf :focus-visible:not(.oslf-host *) {
+.oslf :focus-visible:where(:not(.oslf-host *)) {
   outline: 2px solid var(--oslf-focus);
   outline-offset: 1px;
 }
-.oslf svg.lucide:not(.oslf-host *) {
+.oslf svg.lucide:where(:not(.oslf-host *)) {
   width: 14px;
   height: 14px;
   flex: none;
