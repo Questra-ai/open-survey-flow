@@ -1,4 +1,4 @@
-import { parseHcl } from '@questra-ai/osl/core';
+import { parseHcl } from '@questra/osl/core';
 import { expect, it } from 'vitest';
 import { flowFromOsl } from '../src/index.js';
 

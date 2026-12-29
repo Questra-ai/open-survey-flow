@@ -1,7 +1,7 @@
 /** Monaco with OSL's language service, and the parser both it and the graph read OSL with. */
-import { createBrowserParser } from '@questra-ai/osl/browser-parser';
-import wasm from '@questra-ai/osl/browser-parser/parser.wasm.gz?url';
-import { registerOsl } from '@questra-ai/osl/monaco';
+import { createBrowserParser } from '@questra/osl/browser-parser';
+import wasm from '@questra/osl/browser-parser/parser.wasm.gz?url';
+import { registerOsl } from '@questra/osl/monaco';
 import 'monaco-editor/esm/vs/editor/editor.all.js';
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';

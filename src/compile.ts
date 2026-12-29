@@ -1,6 +1,6 @@
 /** OSL text to a flow graph. */
-import type { HclParser, Program } from '@questra-ai/osl/core';
-import { createLanguageService } from '@questra-ai/osl/language-service';
+import type { HclParser, Program } from '@questra/osl/core';
+import { createLanguageService } from '@questra/osl/language-service';
 import type { FlowGraph } from './contracts.js';
 import { surveyFlow, type SurveyFlowOptions } from './graph.js';
 
@@ -15,7 +15,7 @@ const VERIFIER = 'osl-verify';
 
 /**
  * Compiles OSL and draws it. `parser` reads the HCL that OSL is written in: `createBrowserParser` from
- * `@questra-ai/osl/browser-parser` in a browser, `parseHcl` from `@questra-ai/osl/core` in Node.
+ * `@questra/osl/browser-parser` in a browser, `parseHcl` from `@questra/osl/core` in Node.
  */
 export async function flowFromOsl(source: string, parser: HclParser, options?: SurveyFlowOptions): Promise<OslFlow> {
   const service = services.get(parser) ?? createLanguageService(parser);

@@ -1,5 +1,5 @@
 /** Finding elements in an OSL program. */
-import { SKIP_TARGET_KINDS, type Program, type Resource } from '@questra-ai/osl/core';
+import { SKIP_TARGET_KINDS, type Program, type Resource } from '@questra/osl/core';
 
 /** An element with a name, and the page, group or loop it is written in. */
 export type NamedElement = { name: string; kind: string; resource: Resource; parent: string | null };

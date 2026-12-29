@@ -3,9 +3,9 @@
   "compilerOptions": {
     "types": ["vite/client", "node"],
     "paths": {
-      "@questra-ai/osl-flow": ["../src/index.ts"],
-      "@questra-ai/osl-flow/react": ["../src/react/index.ts"],
-      "@questra-ai/osl-flow/react/osl": ["../src/react/osl.tsx"]
+      "@questra/osl-flow": ["../src/index.ts"],
+      "@questra/osl-flow/react": ["../src/react/index.ts"],
+      "@questra/osl-flow/react/osl": ["../src/react/osl.tsx"]
     }
   },
   "include": ["src", "vite.config.ts"]

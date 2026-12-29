@@ -26,27 +26,17 @@ try {
 
   mkdirSync(path.join(app, 'src'));
   write('package.json', JSON.stringify({ name: 'app', private: true, type: 'module' }));
-  const versions = ['react', 'react-dom', 'typescript', '@types/react', '@types/react-dom'].map(
+  const versions = ['@questra/osl', 'react', 'react-dom', 'typescript', '@types/react', '@types/react-dom'].map(
     (name) => `${name}@${manifest.devDependencies[name]}`,
   );
-  run(
-    app,
-    'npm',
-    'install',
-    '--no-audit',
-    '--no-fund',
-    `./${filename}`,
-    manifest.devDependencies['@questra-ai/osl'],
-    ...versions,
-    'vite@8',
-  );
+  run(app, 'npm', 'install', '--no-audit', '--no-fund', `./${filename}`, ...versions, 'vite@8');
 
   write(
     'draw.mjs',
     `
-import { parseHcl } from '@questra-ai/osl/core';
-import { compareFlows, flowFromOsl } from '@questra-ai/osl-flow';
-import { SurveyFlow } from '@questra-ai/osl-flow/react';
+import { parseHcl } from '@questra/osl/core';
+import { compareFlows, flowFromOsl } from '@questra/osl-flow';
+import { SurveyFlow } from '@questra/osl-flow/react';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 const draw = async (prompt) => (await flowFromOsl(\`text "Q1" {\\n  prompt = "\${prompt}"\\n}\\n\`, parseHcl)).graph;
@@ -62,7 +52,7 @@ console.log(JSON.stringify({ steps: after.nodes.length, changes: compareFlows(be
   write('index.html', '<div id="root" style="height: 100vh"></div><script type="module" src="/src/main.tsx"></script>');
   write(
     'vite.config.js',
-    "export default { resolve: { alias: { '@cdktf/hcl2json': '@questra-ai/osl-flow/browser-parser-stub' } } };",
+    "export default { resolve: { alias: { '@cdktf/hcl2json': '@questra/osl-flow/browser-parser-stub' } } };",
   );
   write(
     'tsconfig.json',
@@ -85,10 +75,10 @@ console.log(JSON.stringify({ steps: after.nodes.length, changes: compareFlows(be
     `
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserParser } from '@questra-ai/osl/browser-parser';
-import wasm from '@questra-ai/osl/browser-parser/parser.wasm.gz?url';
-import { OslSurveyFlow } from '@questra-ai/osl-flow/react/osl';
-import '@questra-ai/osl-flow/styles.css';
+import { createBrowserParser } from '@questra/osl/browser-parser';
+import wasm from '@questra/osl/browser-parser/parser.wasm.gz?url';
+import { OslSurveyFlow } from '@questra/osl-flow/react/osl';
+import '@questra/osl-flow/styles.css';
 function App() {
   const [parser, setParser] = useState<Awaited<ReturnType<typeof createBrowserParser>>>();
   useEffect(() => { void createBrowserParser(wasm).then((loaded) => setParser(() => loaded)); }, []);
